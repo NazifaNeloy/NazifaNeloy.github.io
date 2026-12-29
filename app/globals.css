@@ -1,0 +1,396 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #4a1230;
+  --color-wine-deep: #350b22;
+  --color-ink: #24121f;
+  --color-paper: #fff8ec;
+  --color-pink: #ff5c9a;
+  --color-butter: #ffd95a;
+  --color-cobalt: #2f4bd8;
+  --color-kraft: #d9ae74;
+  --color-orange: #ff9a5c;
+  --color-violet: #c3a6f2;
+  --color-mint: #9ed8be;
+  --color-rule: #bcd0ea;
+  --color-blush: #ffd3dd;
+  --color-lemon: #fdf3a0;
+  --color-sky: #b3c9fd;
+  --color-teal: #3ccbaa;
+  --color-candy: #fcc4ec;
+
+  --font-display: var(--font-abril), Georgia, serif;
+  --font-hand: var(--font-caveat), "Bradley Hand", cursive;
+  --font-body: var(--font-figtree), system-ui, sans-serif;
+
+  /* Everything on the site moves with one of these two curves */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(0, 0.066, 0.221, 0.411, 0.599, 0.763, 0.893, 0.985, 1.043, 1.074, 1.083, 1.079, 1.067, 1.051, 1.035, 1.021, 1.01, 1.002, 0.997, 0.994, 0.993, 0.993, 0.994, 0.996, 1);
+
+  --shadow-paper: 0 1px 2px rgb(74 18 48 / 0.25), 0 12px 16px -8px rgb(74 18 48 / 0.45);
+
+  /* Fine paper grain, laid over any flat colour */
+  --grain: image-set(url("/grain.webp") 2x);
+  /* Bumpy card fibre, lit from the top left. Multiplied over a folder's colour. */
+  --card: image-set(url("/card.webp") 2x);
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  ::selection {
+    background: var(--color-pink);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+}
+
+@utility grain {
+  background-image: var(--grain);
+}
+
+@utility desk {
+  background: var(--color-blush) url("/tiles.svg") 50% 0 / 768px;
+}
+
+/* Lines sit exactly under text set at a 2.25rem line height */
+@utility lined {
+  background-image: var(--grain), repeating-linear-gradient(transparent 0 calc(2.25rem - 2px), var(--color-rule) calc(2.25rem - 2px) 2.25rem);
+}
+
+@utility tape {
+  &::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -0.75rem;
+    width: 5rem;
+    height: 1.5rem;
+    translate: -50% 0;
+    rotate: -3deg;
+    background: rgb(255 248 236 / 0.72);
+    box-shadow: 0 1px 2px rgb(20 4 13 / 0.25);
+  }
+}
+
+/* Text-selection highlighter: a tinted band with a round handle at each end */
+@utility highlight {
+  --band: #c3d9f5;
+  --pin: #0a53ff;
+  position: relative;
+  isolation: isolate;
+  margin-inline: 0.12em;
+  white-space: nowrap;
+  color: inherit;
+  background: none;
+
+  > span[aria-hidden] {
+    position: absolute;
+    z-index: -1;
+    inset: 0.12em -0.14em 0.06em;
+    background: var(--band);
+    border-inline: 2px solid var(--pin);
+    [data-reveal="wait"] &,
+    [data-reveal="in"] & {
+      animation: swipe 0.8s var(--ease-soft) var(--sweep, 0.45s) backwards;
+    }
+    [data-reveal="wait"] & {
+      animation-play-state: paused;
+    }
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      background: var(--pin);
+    }
+    &::before {
+      left: calc(-0.35rem - 1px);
+      top: -0.55rem;
+    }
+    &::after {
+      right: calc(-0.35rem - 1px);
+      bottom: -0.55rem;
+    }
+  }
+}
+@utility highlight-gold {
+  --band: #fbe7a8;
+  --pin: #d99f00;
+}
+@utility highlight-pink {
+  --band: #f6bfdc;
+  --pin: #c93f86;
+}
+@utility highlight-green {
+  --band: #c6f5c8;
+  --pin: #35c44f;
+}
+
+@keyframes swipe {
+  from {
+    clip-path: inset(-1rem calc(100% + 1rem) -1rem -1rem);
+  }
+  to {
+    clip-path: inset(-1rem);
+  }
+}
+
+/* Motion. Things inside a [data-reveal] block wait, then move in when you scroll to them (components/Motion.tsx).
+   --from is where a thing starts, --i its place in line. Uses transform, so rotate-* and translate-* classes still apply. */
+@utility enter {
+  [data-reveal="wait"] &,
+  [data-reveal="in"] & {
+    animation: enter var(--time, 0.9s) var(--curve, var(--ease-soft)) calc(var(--i, 0) * 75ms) backwards;
+  }
+  [data-reveal="wait"] & {
+    animation-play-state: paused;
+  }
+}
+@utility springy {
+  --time: 1.1s;
+  --curve: var(--ease-spring);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: var(--from, translateY(2.5rem));
+  }
+}
+
+/* Doodles draw themselves. Needs pathLength="1" on the path. */
+@utility draw {
+  [data-reveal="wait"] &,
+  [data-reveal="in"] & {
+    animation: draw 1s var(--ease-soft) calc(var(--i, 0) * 75ms) backwards;
+  }
+  [data-reveal="wait"] & {
+    animation-play-state: paused;
+  }
+}
+@keyframes draw {
+  from {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Leans with the mouse. A bigger --depth moves further. */
+@utility parallax {
+  translate: calc(var(--mx, 0) * var(--depth, 14) * 1px) calc(var(--my, 0) * var(--depth, 14) * 1px);
+  transition: translate 1.1s var(--ease-soft);
+}
+
+/* Buttons lift when you point at them and squash when you press */
+@utility press {
+  transition: translate 0.5s var(--ease-spring), scale 0.4s var(--ease-spring);
+  @media (hover: hover) {
+    &:hover {
+      translate: 0 -3px;
+    }
+  }
+  &:active {
+    scale: 0.95;
+  }
+}
+
+/* Free tools: a stack of card folders. Each layer sets --folder to its colour. */
+
+/* Card stock: soft light from above over a bumpy fibre texture */
+@utility card-stock {
+  background-color: var(--folder);
+  background-image: linear-gradient(rgb(255 255 255 / 0.14), transparent 5rem), var(--card);
+  background-blend-mode: normal, multiply;
+}
+
+/* One shadow around the whole folder, tab included, falling on the folder behind */
+@utility folder {
+  filter: drop-shadow(0 -1px 1px rgb(36 18 31 / 0.35)) drop-shadow(0 -4px 6px rgb(36 18 31 / 0.28));
+}
+
+@utility folder-tab {
+  position: relative;
+  z-index: 1;
+  border-radius: 0.8rem 0.8rem 0 0;
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.35);
+
+  /* The curves where a tab meets its folder */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--card) var(--folder);
+    background-blend-mode: multiply;
+  }
+  &::before {
+    right: 100%;
+    mask: radial-gradient(circle at 0 0, transparent 0.78rem, #000 0.8rem);
+  }
+  &::after {
+    left: 100%;
+    mask: radial-gradient(circle at 100% 0, transparent 0.78rem, #000 0.8rem);
+  }
+}
+
+/* The back leaf, seen as a thin strip above the papers */
+@utility folder-body {
+  position: relative;
+  padding-top: 1.1rem;
+  border-radius: 0.8rem 0.8rem 0 0;
+}
+
+/* The front leaf: a lit cut edge on top and a pressed fold line under it */
+@utility folder-front {
+  position: relative;
+  border-radius: 0.6rem 0.6rem 0 0;
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.45),
+    inset 0 7px 0 -6px rgb(36 18 31 / 0.25),
+    0 -2px 4px rgb(36 18 31 / 0.3);
+}
+
+/* Loose pages between the two leaves */
+@utility pages {
+  position: absolute;
+  inset: 0.35rem 3% auto;
+  height: 2rem;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--grain) #fffdf6;
+    box-shadow: 0 -1px 2px rgb(36 18 31 / 0.35);
+  }
+  &::before {
+    rotate: 0.5deg;
+    background-color: #efe5d2;
+  }
+  &::after {
+    inset: 0.25rem 1.5% 0 0.5%;
+    rotate: -0.35deg;
+  }
+}
+
+/* Two pressed fold lines, like the ones along the bottom of a real folder */
+@utility creases {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0.9rem;
+    height: 0.6rem;
+    border-block: 1px solid rgb(36 18 31 / 0.16);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.7);
+    pointer-events: none;
+  }
+}
+
+@utility drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s var(--ease-soft) var(--wait, 0ms);
+}
+@utility drawer-open {
+  grid-template-rows: 1fr;
+}
+
+/* What's inside a drawer comes up just after it opens */
+@utility drawer-item {
+  opacity: 0;
+  translate: 0 1.5rem;
+  scale: 0.9;
+  transition: opacity 0.25s, translate 0.25s, scale 0.25s;
+
+  .drawer-open & {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+    transition:
+      opacity 0.4s calc(var(--wait, 0ms) + var(--i, 0) * 70ms + 0.12s),
+      translate 0.8s var(--ease-spring) calc(var(--wait, 0ms) + var(--i, 0) * 70ms + 0.12s),
+      scale 0.8s var(--ease-spring) calc(var(--wait, 0ms) + var(--i, 0) * 70ms + 0.12s);
+  }
+}
+
+/* The project window grows out of the folder you picked, and shrinks back into it */
+@utility folder-sheet {
+  opacity: 0;
+  transform: translate(var(--from-x, 0), var(--from-y, 3rem)) scale(0.25) rotate(-5deg);
+  transition:
+    opacity 0.3s,
+    transform 0.5s var(--ease-soft),
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+
+  &::backdrop {
+    background: rgb(36 18 31 / 0.6);
+    opacity: 0;
+    transition: opacity 0.4s, overlay 0.5s allow-discrete, display 0.5s allow-discrete;
+  }
+  &[open] {
+    opacity: 1;
+    transform: none;
+    &::backdrop {
+      opacity: 1;
+    }
+    @starting-style {
+      opacity: 0;
+      transform: translate(var(--from-x, 0), var(--from-y, 3rem)) scale(0.25) rotate(-5deg);
+      &::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+@layer base {
+  html {
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-butter);
+}
+
+/* For people who switched on "reduce motion" on their phone or computer */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
