@@ -38,7 +38,7 @@ function Sticker({ name }: { name: Tool["sticker"] }) {
       </span>
     );
   }
-  return <Image src={`/stickers/${name}.webp`} alt="" width={200} height={200} sizes="130px" className="h-24 w-auto object-contain" />;
+  return <Image src={`/stickers/${name}.webp`} alt="" width={200} height={200} sizes="130px" className="h-20 w-auto object-contain sm:h-24" />;
 }
 
 const wire = "M6 18v26a6 6 0 0 0 12 0V12a5 5 0 0 0-10 0v28a2 2 0 0 0 4 0V18";
@@ -69,16 +69,16 @@ export default function ToolStack() {
   };
 
   return (
-    <section id="tools" className="grain scroll-mt-16 overflow-clip bg-sky px-4 py-20 sm:px-8 sm:py-24">
+    <section id="tools" className="grain scroll-mt-16 overflow-clip bg-sky px-4 py-14 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <div data-reveal="">
           <h2 className="enter font-display text-4xl leading-tight sm:text-6xl">
             I packed you <Highlight colour="pink">free tools</Highlight>
           </h2>
-          <p className="enter mt-5 max-w-[45ch] text-lg" style={order(2)}>I&rsquo;m making these one by one. Pull a tab to see what&rsquo;s inside.</p>
+          <p className="enter mt-3 max-w-[45ch] text-lg sm:mt-5" style={order(2)}>I&rsquo;m making these one by one. Pull a tab to see what&rsquo;s inside.</p>
         </div>
 
-        <div data-reveal="" className="relative isolate mx-auto mt-32 max-w-3xl">
+        <div data-reveal="" className="relative isolate mx-auto mt-28 max-w-3xl sm:mt-32">
           <Image src="/stickers/cat.webp" alt="" width={330} height={422} sizes="112px" style={order(11)} className="enter springy absolute -top-20 left-[16%] -z-10 w-20 [--from:translateY(7rem)] sm:left-[42%] sm:w-24" />
 
           <ul>
@@ -135,14 +135,14 @@ export default function ToolStack() {
               <Image src="/me-wave.jpg" alt="" width={720} height={800} sizes="144px" className="aspect-square w-full object-cover object-top" />
             </div>
             <Clip className="-top-7 left-1 z-10 -rotate-12 sm:left-3" />
-            <div className="folder-front card-stock creases rounded-b-md px-6 pt-24 pb-14 sm:px-12 sm:pt-36 sm:pb-16">
+            <div className="folder-front card-stock creases rounded-b-md px-6 pt-14 pb-14 sm:px-12 sm:pt-36 sm:pb-16">
               <p className="font-display text-5xl leading-[0.95] sm:text-7xl">
                 Free tools, <span className="block">for you.</span>
               </p>
               <button
                 type="button"
                 onClick={toggleAll}
-                className="mt-7 min-h-12 cursor-pointer rounded-lg border-2 border-ink bg-ink px-5 font-semibold text-paper press"
+                className="mt-6 min-h-12 sm:mt-7 cursor-pointer rounded-lg border-2 border-ink bg-ink px-5 font-semibold text-paper press"
               >
                 {allOpen ? "Close every folder" : "Open every folder"}
               </button>

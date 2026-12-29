@@ -46,6 +46,7 @@
     font-family: var(--font-body);
     font-size: 1.0625rem;
     line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
   }
   ::selection {
     background: var(--color-pink);
@@ -62,12 +63,18 @@
 }
 
 @utility desk {
-  background: var(--color-blush) url("/tiles.svg") 50% 0 / 768px;
+  background: var(--color-blush) url("/tiles.svg") 50% 0 / 480px;
+  @media (width >= 40rem) {
+    background-size: 768px;
+  }
 }
 
-/* Lines sit exactly under text set at a 2.25rem line height */
+/* Lines sit exactly under text set at a 2.25rem line height. --lines moves them down to match the padding. */
 @utility lined {
-  background-image: var(--grain), repeating-linear-gradient(transparent 0 calc(2.25rem - 2px), var(--color-rule) calc(2.25rem - 2px) 2.25rem);
+  background-image: var(--grain), repeating-linear-gradient(
+      transparent var(--lines, 0px) calc(var(--lines, 0px) + 2.25rem - 2px),
+      var(--color-rule) calc(var(--lines, 0px) + 2.25rem - 2px) calc(var(--lines, 0px) + 2.25rem)
+    );
 }
 
 @utility tape {
@@ -201,6 +208,13 @@
 @utility parallax {
   translate: calc(var(--mx, 0) * var(--depth, 14) * 1px) calc(var(--my, 0) * var(--depth, 14) * 1px);
   transition: translate 1.1s var(--ease-soft);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Buttons lift when you point at them and squash when you press */

@@ -49,7 +49,7 @@ export default function Navbar() {
         <a href="#top" className="press flex min-h-11 items-center rounded font-display text-xl sm:text-2xl">
           {site.brand}
         </a>
-        <div className="relative" onPointerLeave={() => slideTo(current)} onBlur={() => slideTo(current)}>
+        <div className="relative -mr-2.5 sm:mr-0" onPointerLeave={() => slideTo(current)} onBlur={() => slideTo(current)}>
           <span
             ref={pill}
             aria-hidden="true"

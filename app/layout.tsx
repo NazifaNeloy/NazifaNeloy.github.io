@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "Nazifa Neloy, a CSE student at East Delta University exploring AI, automation, agents and research.",
 };
 
-export const viewport: Viewport = { themeColor: "#ffd3dd" };
+export const viewport: Viewport = { themeColor: "#f6ede4", viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
